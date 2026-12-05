@@ -1,0 +1,6 @@
+{
+  "name": "Signal Lost – The Daily Decode",
+  "description": "One Signal. One Mystery. Decode the Unknown. Daily cyber mystery and cryptography puzzle game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
