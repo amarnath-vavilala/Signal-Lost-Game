@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
   "name": "signal-lost-decode-2",
@@ -9,8 +10,11 @@
     "dir": "dist/client",
     "entrypoints": {
       "default": {
-        "entry": "index.html",
-        "height": "tall"
+        "entry": "preview.html",
+        "height": "regular"
+      },
+      "game": {
+        "entry": "index.html"
       }
     }
   },
@@ -22,7 +26,7 @@
     "items": [
       {
         "label": "Post Signal Lost Daily",
-        "description": "Create a SIGNAL LOST – THE DAILY DECODE interactive custom post",
+        "description": "Create a SIGNAL LOST - THE DAILY DECODE interactive custom post",
         "forUserType": "moderator",
         "location": "subreddit",
         "endpoint": "/internal/menu/post-create"
