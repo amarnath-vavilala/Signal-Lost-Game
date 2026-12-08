@@ -20,7 +20,7 @@ async function bootstrap() {
   app.use('/api', createApiRouter(engine));
 
   const isProd = process.env.NODE_ENV === 'production';
-  const distDir = path.resolve(process.cwd(), 'dist');
+  const distDir = path.resolve(process.cwd(), 'dist/client');
 
   if (!isProd) {
     const vite = await createViteServer({

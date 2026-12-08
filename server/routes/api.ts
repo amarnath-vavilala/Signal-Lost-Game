@@ -146,6 +146,7 @@ export function createApiRouter(
 
     // Verify Origin matches Host when relying solely on cookies for mutations
     if (
+      req.identitySource === 'guest-session' &&
       ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) &&
       !req.headers.authorization &&
       req.headers.origin

@@ -16,9 +16,9 @@ export interface DevvitRedisClient {
   zAdd(key: string, ...members: { member: string; score: number }[]): Promise<number>;
   zRange(
     key: string,
-    start: number,
-    stop: number,
-    options?: { by?: 'rank' | 'score'; reverse?: boolean }
+    start: number | string,
+    stop: number | string,
+    options?: { by: 'rank' | 'score' | 'lex'; reverse?: boolean }
   ): Promise<{ member: string; score: number }[]>;
 }
 
