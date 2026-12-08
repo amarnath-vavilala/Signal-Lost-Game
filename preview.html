@@ -11,72 +11,75 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      width: 100%;
+      min-height: 0;
       background: #07111f;
       color: #e8f1f8;
       font-family: Arial, sans-serif;
       text-align: center;
     }
 
+    body {
+      padding: 10px;
+    }
+
     .launch-card {
       width: 100%;
       max-width: 520px;
-      padding: 26px 22px;
+      margin: 0 auto;
+      padding: 14px 16px;
       border: 1px solid #17465a;
-      border-radius: 16px;
+      border-radius: 14px;
       background: #0d1d2d;
     }
 
     .tag {
       color: #39d6c5;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: bold;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
     }
 
     h1 {
-      margin: 12px 0;
-      font-size: 30px;
+      margin: 7px 0;
+      font-size: 25px;
       letter-spacing: 1px;
     }
 
     .description {
+      margin: 7px 0;
       color: #a9bdcc;
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.4;
     }
 
     .stages {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0;
+      gap: 5px;
+      margin: 10px 0;
     }
 
     .stage {
-      padding: 8px 12px;
+      padding: 5px 8px;
       border: 1px solid #28516a;
       border-radius: 20px;
       color: #b9d5e5;
-      font-size: 11px;
+      font-size: 9px;
     }
 
     button {
       width: 100%;
-      max-width: 280px;
-      padding: 14px 20px;
+      max-width: 260px;
+      padding: 11px 16px;
       border: 0;
       border-radius: 8px;
       background: #25c7b5;
       color: #06141d;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -86,9 +89,9 @@
     }
 
     .footer {
-      margin-top: 16px;
+      margin-top: 8px;
       color: #71899b;
-      font-size: 11px;
+      font-size: 9px;
     }
   </style>
 </head>
@@ -100,15 +103,14 @@
 
     <p class="description">
       The Daily Decode<br />
-      An intercepted message is waiting.
       Detect the signal, analyze the cipher,
       and extract the final intelligence.
     </p>
 
     <div class="stages">
-      <span class="stage">01 · SIGNAL DETECTION</span>
-      <span class="stage">02 · CIPHER ANALYSIS</span>
-      <span class="stage">03 · FINAL EXTRACTION</span>
+      <span class="stage">01 · DETECTION</span>
+      <span class="stage">02 · ANALYSIS</span>
+      <span class="stage">03 · EXTRACTION</span>
     </div>
 
     <button id="play-button" type="button">
@@ -116,7 +118,7 @@
     </button>
 
     <div class="footer">
-      THINK CLEARLY. DECODE ACCURATELY. COMPLETE THE MISSION.
+      THINK CLEARLY. DECODE ACCURATELY.
     </div>
   </main>
 
