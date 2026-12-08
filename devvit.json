@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "signal-lost-daily",
+  "name": "signal-lost-decode-2",
   "permissions": {
     "redis": true,
     "reddit": true
@@ -28,5 +28,8 @@
         "endpoint": "/internal/menu/post-create"
       }
     ]
+  },
+  "dev": {
+    "subreddit": "signal_lost_decod_dev"
   }
 }
