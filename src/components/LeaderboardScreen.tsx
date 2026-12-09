@@ -89,7 +89,9 @@ export function LeaderboardScreen({
             </strong>
             <span className="mx-2 text-slate-600">·</span>
             <span className="font-medium text-slate-100">
-              {data.currentPlayerEntry.callsign}
+	    {data.currentPlayerEntry.redditHandle
+              ? `${data.currentPlayerEntry.callsign} · u/${data.currentPlayerEntry.redditHandle}`
+              : 'Guest player'}
             </span>
           </div>
           <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
@@ -169,7 +171,12 @@ export function LeaderboardScreen({
                       #{entry.rankPosition}
                     </td>
                     <td className="px-4 py-3.5 font-medium text-slate-100">
-                      {entry.callsign}
+                      {entry.redditHandle ? entry.callsign : 'Guest player'}
+                      {entry.redditHandle && (
+                          <span className="ml-2 text-xs text-slate-400">
+                             u/{entry.redditHandle}
+                          </span>
+                      )}
                       {entry.isCurrentPlayer ? ' (You)' : ''}
                     </td>
                     <td className="px-4 py-3.5 text-slate-400">

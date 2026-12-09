@@ -184,26 +184,35 @@ export class FileStorageAdapter implements StorageAdapter {
     this.persist();
   }
 
-  async updateCallsignInLeaderboards(
-    playerId: string,
-    newCallsign: string
-  ): Promise<void> {
+async updateCallsignInLeaderboards(
+  playerId: string,
+  newCallsign: string,
+  redditHandle?: string | null
+): Promise<void> {
+    const updateEntry = (entry: LeaderboardEntry): LeaderboardEntry => ({
+      ...entry,
+      callsign: newCallsign,
+      ...(redditHandle !== undefined ? { redditHandle } : {}),
+    });
+
     for (const dayBoard of Object.values(this.store.dailyLeaderboards)) {
       if (dayBoard[playerId]) {
-        dayBoard[playerId] = { ...dayBoard[playerId], callsign: newCallsign };
+        dayBoard[playerId] = updateEntry(dayBoard[playerId]);
       }
     }
+
     for (const weekBoard of Object.values(this.store.weeklyLeaderboards)) {
       if (weekBoard[playerId]) {
-        weekBoard[playerId] = { ...weekBoard[playerId], callsign: newCallsign };
+        weekBoard[playerId] = updateEntry(weekBoard[playerId]);
       }
     }
+
     if (this.store.allTimeLeaderboard[playerId]) {
-      this.store.allTimeLeaderboard[playerId] = {
-        ...this.store.allTimeLeaderboard[playerId],
-        callsign: newCallsign,
-      };
+      this.store.allTimeLeaderboard[playerId] = updateEntry(
+        this.store.allTimeLeaderboard[playerId]
+      );
     }
+
     this.persist();
   }
 

@@ -1,11 +1,11 @@
+import type { StorageAdapter } from '../storage/StorageAdapter.js';
 import type {
   LeaderboardEntry,
   LeaderboardPeriod,
   MissionSessionState,
   PlayerProfile,
 } from '../../src/shared/types.js';
-import type { StorageAdapter } from '../storage/StorageAdapter.js';
-
+import { getUtcWeekKey } from '../data/missions.js';
 /**
  * Official Reddit Devvit Redis structural client interface matching
  * `@devvit/web/server`'s `redis` object (get, set, zAdd, zRange).
@@ -189,32 +189,32 @@ export class DevvitRedisStorageAdapter implements StorageAdapter {
     );
   }
 
-  async updateCallsignInLeaderboards(
-    playerId: string,
-    newCallsign: string
-  ): Promise<void> {
-    const now = new Date();
-    const utcDate = now.toISOString().slice(0, 10);
-    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-    const dayNum = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-    const weekNo = Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
-    const weekKey = `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+async updateCallsignInLeaderboards(
+  playerId: string,
+  newCallsign: string,
+  redditHandle?: string | null
+): Promise<void> {
+    const utcDate = new Date().toISOString().slice(0, 10);
+    const weekKey = getUtcWeekKey();
 
     for (const period of ['daily', 'weekly', 'alltime'] as const) {
       const metaKey = this.leaderboardMetaKey(period, utcDate, weekKey, playerId);
       const raw = await this.redis.get(metaKey);
+
       if (raw) {
         const parsed = JSON.parse(raw) as LeaderboardEntry;
+
         await this.redis.set(
           metaKey,
-          JSON.stringify({ ...parsed, callsign: newCallsign })
+          JSON.stringify({
+            ...parsed,
+            callsign: newCallsign,
+            ...(redditHandle !== undefined ? { redditHandle } : {}),
+          })
         );
       }
     }
   }
-
   async getLeaderboard(
     period: LeaderboardPeriod,
     utcDate: string,

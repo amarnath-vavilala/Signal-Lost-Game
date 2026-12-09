@@ -170,6 +170,7 @@ export interface PlayerProfile {
 export interface LeaderboardEntry {
   rankPosition: number;
   playerId: string;
+  redditHandle?: string | null;
   callsign: string;
   agentRank: AgentRank;
   score: number;

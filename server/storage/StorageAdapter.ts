@@ -32,10 +32,11 @@ export interface StorageAdapter {
     utcDate: string,
     weekKey: string
   ): Promise<void>;
-  updateCallsignInLeaderboards(
-    playerId: string,
-    newCallsign: string
-  ): Promise<void>;
+updateCallsignInLeaderboards(
+  playerId: string,
+  newCallsign: string,
+  redditHandle?: string | null
+): Promise<void>;
   getLeaderboard(
     period: LeaderboardPeriod,
     utcDate: string,

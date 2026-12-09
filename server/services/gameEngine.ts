@@ -67,7 +67,11 @@ export class GameEngine {
           identitySource,
         };
         await this.storage.savePlayer(updated);
-        await this.storage.updateCallsignInLeaderboards(playerId, redditHandle);
+        await this.storage.updateCallsignInLeaderboards(
+  playerId,
+  redditHandle,
+  redditHandle
+);
         return updated;
       }
       return existing;
@@ -665,6 +669,7 @@ export class GameEngine {
       rankPosition: 0,
       playerId: profile.playerId,
       callsign: profile.callsign,
+      redditHandle: profile.redditHandle,
       agentRank: profile.rank,
       score: breakdown.totalScore,
       xp: profile.xp,

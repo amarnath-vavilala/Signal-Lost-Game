@@ -374,7 +374,12 @@ export function DashboardScreen({
                       </span>
                       <div className="min-w-0">
                         <div className="truncate font-medium">
-                          {entry.callsign}
+                          {entry.redditHandle ? entry.callsign : 'Guest player'}
+                          {entry.redditHandle && (
+  <span className="ml-1 text-[10px] text-slate-500">
+    u/{entry.redditHandle}
+  </span>
+)}
                           {entry.isCurrentPlayer ? ' (You)' : ''}
                         </div>
                         <div className="text-[11px] text-slate-500">
